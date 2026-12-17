@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF Locker</string>
+
+    <!-- Tabs -->
+    <string name="tab_lock">Lock</string>
+    <string name="tab_unlock">Unlock</string>
+    <string name="tab_change">Change</string>
+
+    <!-- File selection -->
+    <string name="select_pdf_button">Select PDF</string>
+    <string name="change_pdf_button">Change PDF</string>
+    <string name="no_file_selected">No PDF selected</string>
+    <string name="selected_file_prefix">File: %1$s</string>
+
+    <!-- Password fields -->
+    <string name="password_label">Password</string>
+    <string name="confirm_password_label">Confirm password</string>
+    <string name="current_password_label">Current password</string>
+    <string name="new_password_label">New password</string>
+    <string name="confirm_new_password_label">Confirm new password</string>
+    <string name="show_password_cd">Show password</string>
+    <string name="hide_password_cd">Hide password</string>
+
+    <!-- Primary actions -->
+    <string name="action_lock_pdf">Lock PDF</string>
+    <string name="action_unlock_pdf">Unlock PDF</string>
+    <string name="action_change_password">Change Password</string>
+    <string name="action_reset">Reset</string>
+    <string name="processing_label">Processing…</string>
+
+    <!-- Status & Validation Messages -->
+    <string name="error_no_file_selected">Please select a PDF file first.</string>
+    <string name="error_empty_password">Please enter a password.</string>
+    <string name="error_empty_current_password">Please enter the current password.</string>
+    <string name="error_empty_new_password">Please enter a new password.</string>
+    <string name="error_passwords_do_not_match">Passwords do not match.</string>
+    <string name="error_same_password">New password must differ from current password.</string>
+    <string name="error_already_encrypted">This PDF is already password-protected. Use Unlock or Change instead.</string>
+    <string name="error_not_encrypted">This PDF is not password-protected.</string>
+    <string name="error_not_encrypted_use_lock">This PDF is not password-protected. Use Lock instead.</string>
+    <string name="error_incorrect_password">Incorrect password. Please try again.</string>
+    <string name="error_invalid_or_corrupt_pdf">Could not read the selected PDF file.</string>
+    <string name="error_save_failed">Failed to save the PDF file.</string>
+    <string name="status_save_cancelled">Save cancelled.</string>
+    <string name="status_lock_success">PDF locked with AES-256 and saved as %1$s.</string>
+    <string name="status_unlock_success">Password removed and saved as %1$s.</string>
+    <string name="status_change_success">Password updated with AES-256 and saved as %1$s.</string>
+</resources>
