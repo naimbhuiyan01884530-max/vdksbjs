@@ -130,11 +130,12 @@ class PdfProcessor(context: Context) {
         val policy = createAes256Policy(password)
         document.protect(policy)
 
-        tempFile = File.createTempFile("pdf_locked_", ".pdf", tempDir)
-        tempFile!!.outputStream().use { out ->
+        val outFile = File.createTempFile("pdf_locked_", ".pdf", tempDir)
+        tempFile = outFile
+        outFile.outputStream().use { out ->
           document.save(out)
         }
-        PdfProcessResult.Success(tempFile!!)
+        PdfProcessResult.Success(outFile)
       }
     } catch (_: InvalidPasswordException) {
       tempFile?.delete()
@@ -154,11 +155,12 @@ class PdfProcessor(context: Context) {
         }
         document.isAllSecurityToBeRemoved = true
 
-        tempFile = File.createTempFile("pdf_unlocked_", ".pdf", tempDir)
-        tempFile!!.outputStream().use { out ->
+        val outFile = File.createTempFile("pdf_unlocked_", ".pdf", tempDir)
+        tempFile = outFile
+        outFile.outputStream().use { out ->
           document.save(out)
         }
-        PdfProcessResult.Success(tempFile!!)
+        PdfProcessResult.Success(outFile)
       }
     } catch (_: InvalidPasswordException) {
       tempFile?.delete()
@@ -191,11 +193,12 @@ class PdfProcessor(context: Context) {
 
       PDDocument.load(decryptedBytes).use { cleanDoc ->
         cleanDoc.protect(createAes256Policy(newPassword))
-        tempFile = File.createTempFile("pdf_updated_", ".pdf", tempDir)
-        tempFile!!.outputStream().use { out ->
+        val outFile = File.createTempFile("pdf_updated_", ".pdf", tempDir)
+        tempFile = outFile
+        outFile.outputStream().use { out ->
           cleanDoc.save(out)
         }
-        PdfProcessResult.Success(tempFile!!)
+        PdfProcessResult.Success(outFile)
       }
     } catch (_: InvalidPasswordException) {
       tempFile?.delete()
